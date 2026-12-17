@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu hệ thống</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F1F5F9;
+        }
+
+        /* KHUNG TỔNG */
+        .container-web {
+            display: flex;
+            width: 98%;
+            min-height: 95vh;
+            margin: 20px auto;
+            background: white;
+            border: 1px solid #DCE3ED;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            align-items: stretch;
+        }
+
+        /* SIDEBAR CỐ ĐỊNH KHI CUỘN */
+        .sidebar {
+            width: 22%;
+            min-width: 220px;
+            background: #142D4E;
+            border-radius: 14px 0 0 14px;
+            padding: 25px 15px;
+
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            align-self: flex-start;
+            flex-shrink: 0;
+        }
+
+        /* LOGO */
+        .logo {
+            width: 150px;
+            height: 150px;
+            border: 3px solid #06B6D4;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 10px auto 35px;
+        }
+
+        /* MENU */
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #E2E8F0;
+            text-align: center;
+            padding: 18px 5px;
+            border: 1px solid #34506F;
+            border-radius: 9px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+
+        /* NỘI DUNG */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        /* TIÊU ĐỀ */
+        .page-title {
+            color: #142D4E;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            color: #64748B;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        /* BANNER */
+        .banner {
+            background: linear-gradient(135deg, #142D4E, #2563EB);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .banner h2 {
+            font-size: 23px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #E2E8F0;
+        }
+
+        /* CÁC PHẦN */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #142D4E;
+            font-size: 21px;
+            border-left: 5px solid #06B6D4;
+            padding-left: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-content {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        /* THẺ CHỨC NĂNG */
+        .function-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .function-card {
+            padding: 20px;
+            border: 1px solid #DCE3ED;
+            border-radius: 10px;
+            background: #FFFFFF;
+            transition: 0.3s;
+        }
+
+        .function-card:hover {
+            border-color: #2563EB;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        }
+
+        .function-card h3 {
+            color: #142D4E;
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .function-card p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* HƯỚNG DẪN */
+        .guide-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .guide-item {
+            display: flex;
+            gap: 15px;
+            padding: 18px;
+            border: 1px solid #DCE3ED;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .guide-number {
+            min-width: 34px;
+            height: 34px;
+            background: #2563EB;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .guide-text h3 {
+            color: #142D4E;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .guide-text p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* LƯU Ý */
+        .note {
+            margin-top: 18px;
+            padding: 16px 20px;
+            background: #F0F9FF;
+            border-left: 4px solid #0284C7;
+            border-radius: 8px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        .footer {
+            border-top: 1px solid #DCE3ED;
+            margin-top: 35px;
+            padding: 20px 10px;
+            text-align: center;
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 200px;
+                min-width: 200px;
+            }
+
+            .main-content {
+                padding: 22px;
+            }
+
+            .function-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container-web {
+                width: 100%;
+                margin: 0;
+                flex-direction: column;
+                border-radius: 0;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-width: 0;
+                height: auto;
+                border-radius: 0;
+            }
+
+            .logo {
+                width: 90px;
+                height: 90px;
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .menu a {
+                flex: 1;
+                min-width: 100px;
+                font-size: 14px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .banner {
+                padding: 22px;
+            }
+
+            .banner h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-web">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            Camera
+        </div>
+
+        <div class="menu">
+
+            <a href="{{ url_for('index') }}">
+                Trang chủ
+            </a>
+
+            <a href="{{ url_for('thongbao') }}">
+                Hình ảnh cảnh báo
+            </a>
+
+            <a href="{{ url_for('gioithieu') }}" class="active">
+                Giới thiệu
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="main-content">
+
+        <h1 class="page-title">Giới thiệu hệ thống</h1>
+
+        <p class="page-description">
+            Tìm hiểu tổng quan, các chức năng và cách sử dụng
+            hệ thống phát hiện vật thể và cảnh báo từ camera.
+        </p>
+
+
+        <!-- 1. GIỚI THIỆU -->
+        <div class="banner">
+
+            <h2>
+                XÂY DỰNG HỆ THỐNG PHÁT HIỆN VẬT THỂ
+                VÀ CẢNH BÁO TỪ CAMERA
+            </h2>
+
+            <p>
+                Hệ thống ứng dụng trí tuệ nhân tạo và thị giác máy tính
+                để tự động phát hiện người từ camera hoặc video.
+                Người dùng có thể thiết lập vùng giám sát ROI.
+                Khi phát hiện người xuất hiện trong khu vực này,
+                hệ thống sẽ ghi nhận sự kiện và lưu lại hình ảnh cảnh báo.
+            </p>
+
+        </div>
+
+
+        <!-- 2. CHỨC NĂNG -->
+        <div class="section">
+
+            <h2 class="section-title">
+                Các chức năng chính
+            </h2>
+
+            <div class="function-list">
+
+                <div class="function-card">
+                    <h3>Chọn nguồn Camera / Video</h3>
+                    <p>
+                        Cho phép lựa chọn camera trực tiếp
+                        hoặc video có sẵn làm nguồn giám sát.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>Phát hiện người</h3>
+                    <p>
+                        Sử dụng mô hình YOLO11n để phát hiện
+                        và xác định vị trí người trong khung hình.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>Thiết lập vùng ROI</h3>
+                    <p>
+                        Cho phép người dùng vẽ vùng hình chữ nhật
+                        để xác định khu vực cần giám sát.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>Cảnh báo tự động</h3>
+                    <p>
+                        Ghi nhận sự kiện khi phát hiện người
+                        xuất hiện bên trong vùng ROI.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>Lưu hình ảnh cảnh báo</h3>
+                    <p>
+                        Tự động lưu hình ảnh tại thời điểm
+                        phát hiện người trong khu vực giám sát.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>Xem hình ảnh cảnh báo</h3>
+                    <p>
+                        Hiển thị danh sách hình ảnh đã lưu,
+                        kèm ngày giờ ghi nhận để kiểm tra lại.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3. HƯỚNG DẪN SỬ DỤNG -->
+        <div class="section">
+
+            <h2 class="section-title">
+                Hướng dẫn sử dụng
+            </h2>
+
+            <div class="guide-list">
+
+                <div class="guide-item">
+                    <div class="guide-number">1</div>
+                    <div class="guide-text">
+                        <h3>Chọn nguồn đầu vào</h3>
+                        <p>
+                            Tại trang chủ, nhập đường dẫn nguồn
+                            hoặc nhấn Chọn nguồn để lựa chọn
+                            video từ thiết bị.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-number">2</div>
+                    <div class="guide-text">
+                        <h3>Mở nguồn</h3>
+                        <p>
+                            Nhấn nút Mở nguồn để hệ thống tiếp nhận
+                            dữ liệu camera hoặc video và bắt đầu xử lý.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-number">3</div>
+                    <div class="guide-text">
+                        <h3>Thiết lập vùng giám sát ROI</h3>
+                        <p>
+                            Sử dụng chuột vẽ vùng hình chữ nhật
+                            trực tiếp trên khung hình để xác định
+                            khu vực cần theo dõi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-number">4</div>
+                    <div class="guide-text">
+                        <h3>Theo dõi và nhận cảnh báo</h3>
+                        <p>
+                            Hệ thống tự động phát hiện người.
+                            Khi người xuất hiện bên trong vùng ROI,
+                            sự kiện sẽ được ghi nhận và hình ảnh
+                            cảnh báo được lưu lại.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-number">5</div>
+                    <div class="guide-text">
+                        <h3>Xem lại hình ảnh cảnh báo</h3>
+                        <p>
+                            Truy cập mục Hình ảnh cảnh báo
+                            ở thanh menu bên trái để xem lại
+                            các hình ảnh đã được hệ thống lưu trữ.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="footer">
+
+            <strong>
+                XÂY DỰNG HỆ THỐNG PHÁT HIỆN VẬT THỂ
+                VÀ CẢNH BÁO TỪ CAMERA
+            </strong>
+
+        
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

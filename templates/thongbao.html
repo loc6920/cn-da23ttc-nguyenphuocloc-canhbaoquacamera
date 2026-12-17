@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hình ảnh cảnh báo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F1F5F9;
+        }
+
+        /* Khung tổng */
+        .container-web {
+            display: flex;
+            width: 98%;
+            min-height: 95vh;
+            margin: 20px auto;
+            background: white;
+            border: 1px solid #DCE3ED;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 22%;
+            background: #142D4E;
+            border-radius: 14px 0 0 14px;
+            padding: 25px 15px;
+        }
+
+        /* Logo */
+        .logo {
+            width: 150px;
+            height: 150px;
+            border: 3px solid #06B6D4;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0 auto 35px;
+        }
+
+        /* Menu */
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #E2E8F0;
+            text-align: center;
+            padding: 18px 5px;
+            border: 1px solid #34506F;
+            border-radius: 9px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+
+        /* Nội dung chính */
+        .main-content {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        /* Tiêu đề */
+        .title {
+            color: #142D4E;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748B;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* Danh sách ảnh */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        /* Thẻ ảnh */
+        .image-card {
+            border: 1px solid #DCE3ED;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* Thông tin ảnh */
+        .image-info {
+            padding: 13px;
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .image-info strong {
+            color: #142D4E;
+        }
+
+        .image-info .time {
+            color: #2563EB;
+            font-weight: bold;
+        }
+
+        /* Không có ảnh */
+        .empty {
+            text-align: center;
+            padding: 80px 10px;
+            color: #64748B;
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+        }
+
+        /* Phóng to ảnh */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-web">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">
+            Camera
+        </div>
+
+        <div class="menu">
+            <a href="{{ url_for('index') }}">
+                Trang chủ
+            </a>
+
+            <a href="{{ url_for('thongbao') }}" class="active">
+                Hình ảnh cảnh báo
+            </a>
+
+            <a href="#">
+                Giới thiệu
+            </a>
+        </div>
+
+    </div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="main-content">
+        <h2 class="title">Hình ảnh cảnh báo</h2>
+        <p class="description">
+            Danh sách hình ảnh được hệ thống ghi nhận khi phát hiện người.
+        </p>
+
+        <!-- DANH SÁCH HÌNH ẢNH -->
+        {% if ds_anh %}
+        <div class="gallery">
+            {% for anh in ds_anh %}
+            <div class="image-card">
+                <!-- Ảnh cảnh báo -->
+                <img src="{{ url_for('static', filename='captures/' + anh.name) }}"
+                    alt="Ảnh cảnh báo"
+                    onclick="moAnh(this.src)"
+                >
+
+                <!-- Ngày giờ ghi nhận -->
+                <div class="image-info">
+                    <div>
+                        <strong>Ngày ghi nhận:</strong>
+                        {{ anh.name[:4] }}/{{ anh.name[4:6] }}/{{ anh.name[6:8] }}
+                    </div>
+                    <div>
+                        <strong>Thời gian:</strong>
+                        <span class="time">
+                            {{ anh.name[9:11] }}:{{ anh.name[11:13] }}:{{ anh.name[13:15] }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Khi chưa có ảnh -->
+        <div class="empty">
+            <h3>Chưa có hình ảnh cảnh báo</h3>
+            <p>
+                Hình ảnh sẽ xuất hiện khi hệ thống phát hiện người.
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- KHUNG PHÓNG TO ẢNH -->
+<div class="modal" id="modalAnh" onclick="dongAnh()">
+    <span class="close">&times;</span>
+    <img id="anhLon" src="" alt="Ảnh phóng to">
+</div>
+
+<script>
+
+    // Phóng to ảnh
+    function moAnh(src) {
+        document.getElementById("modalAnh").style.display = "flex";
+        document.getElementById("anhLon").src = src;
+    }
+
+    // Đóng ảnh
+    function dongAnh() {
+        document.getElementById("modalAnh").style.display = "none";
+    }
+</script>
+</body>
+</html>
