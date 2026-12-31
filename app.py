@@ -2,6 +2,7 @@ from ultralytics import YOLO
 from pathlib import Path
 from datetime import datetime
 import cv2
+import time
 #khoi tạo flask
 from flask import Flask, render_template, Response, request, redirect, url_for
 app = Flask(__name__)
@@ -49,6 +50,7 @@ def gioithieu():
 #hàm đọc xử lý video
 def xuly_video():
     co_anh = False
+    prev_time = time.perf_counter()
 
     #đọc từng frame nếu không còn thì dừng
     while True:
@@ -61,7 +63,14 @@ def xuly_video():
         frame = cv2.resize(frame, (800, 450))
         #lấy frame đã đọc đem đi dự doán và trả về kết quả
         results = model.predict(frame,classes=[0],conf=0.5,imgsz=416,verbose=False)
-        
+        # Tính FPS
+        current_time = time.perf_counter()
+        delta_time = current_time - prev_time
+        fps = 1 / delta_time if delta_time > 0 else 0
+        prev_time = current_time
+
+        # Hiển thị FPS
+        cv2.putText(frame,f"FPS: {fps:.2f}",(10, 30),cv2.FONT_HERSHEY_SIMPLEX, 0.7,(0, 255, 0),2)
 
         #kiểm tra có roi chưa
         if roi is not None:
@@ -70,15 +79,17 @@ def xuly_video():
             right = int(roi["width"] + roi["x"])
             bot = int(roi["height"]+ roi["y"])
             cv2.rectangle(frame,(left,top),(right,bot),(0, 0, 255),2)
+            
 
             #lấy khung của vật thể
             for box in results[0].boxes:
                 x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
                 x_tam = (x1+x2)/2
                 y_tam = (y1 + y2)/2
-    
+                confidence = float(box.conf[0]) * 100
                 if ((left <= x_tam <= right) and (top <= y_tam <= bot)):
-                    cv2.rectangle(frame,(x1,y1),(x2,y2),(0, 0, 255),2 )
+                    cv2.rectangle(frame,(x1,y1),(x2,y2),(0, 255, 0),1 )
+                    cv2.putText(frame, f"{confidence:.1f}%", (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 1)
                     co_nguoi=True
 
         if (co_nguoi):
